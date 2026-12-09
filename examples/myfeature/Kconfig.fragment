@@ -1,0 +1,5 @@
+config MYFEATURE_HELLO
+	bool "Print a hello marker in ramstage"
+	default n
+	help
+	  When enabled, log a marker during ramstage for demonstration.

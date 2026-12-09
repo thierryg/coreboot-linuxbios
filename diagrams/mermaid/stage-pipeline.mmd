@@ -1,0 +1,13 @@
+flowchart LR
+  reset(["Reset vector<br/>0xFFFFFFF0 (16-bit)"]) --> bb["bootblock<br/>ROM / CAR"]
+  bb -.->|"if VBOOT"| vs["verstage<br/>CAR · verify"]
+  vs --> rs["romstage<br/>CAR · DRAM init"]
+  bb --> rs
+  rs --> pc["postcar<br/>CAR → DRAM"]
+  pc --> rm["ramstage<br/>DRAM · enumerate,<br/>allocate, ACPI, SMM"]
+  rm --> pl["payload<br/>SeaBIOS / edk2 /<br/>GRUB / LinuxBoot"]
+  pl --> os(["Operating system"])
+  classDef car fill:#fbeede,stroke:#d99a3a;
+  classDef ram fill:#eef7ef,stroke:#3f9d58;
+  class bb,vs,rs,pc car;
+  class rm,pl ram;

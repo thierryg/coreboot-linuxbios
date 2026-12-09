@@ -1,0 +1,15 @@
+digraph wiring {
+  rankdir=LR; bgcolor="transparent"; splines=true;
+  node [fontname="DejaVu Sans", fontsize=10];
+  chip [shape=record, style=filled, fillcolor="#fbeede", color="#d99a3a",
+        label="{SOIC-8 flash chip|{<v>1 VCC 3.3V|<cs>CS#|<do>DO (MISO)|<wp>WP#} | {<gnd>GND|<di>DI (MOSI)|<clk>CLK|<hold>HOLD#}}"];
+  prog [shape=record, style=filled, fillcolor="#eef3fb", color="#2f5ea8",
+        label="{Programmer\n(CH341A / Raspberry Pi)|{<v>3.3V|<cs>CS|<miso>MISO|<gnd>GND} | {<mosi>MOSI|<clk>CLK}}"];
+  host [shape=note, style=filled, fillcolor="#f6f8fb", color="#cfd8e6", fontsize=9,
+        label="host runs:\nflashrom -p ch341a_spi\n  -r backup.rom\n  -w coreboot.rom -v"];
+  chip:v -> prog:v [color="#cf3030", label="3.3V"];
+  chip:gnd -> prog:gnd [color="#333333"];
+  chip:cs -> prog:cs; chip:clk -> prog:clk;
+  chip:di -> prog:mosi [label="MOSI"]; chip:do -> prog:miso [label="MISO"];
+  prog -> host [style=dashed, color="#2f5ea8", label="USB"];
+}

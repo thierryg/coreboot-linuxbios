@@ -1,0 +1,18 @@
+digraph dtmodel {
+  rankdir=LR; bgcolor="transparent";
+  node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=11,
+        color="#2f5ea8", fillcolor="#eef3fb"];
+  edge [color="#44586f", fontname="DejaVu Sans", fontsize=9];
+  dt   [label="devicetree.cb\n(chip / device /\nregister ...)", fillcolor="#fbeede", color="#d99a3a"];
+  sc   [label="sconfig\n(build-time compiler)"];
+  st   [label="static device\nstructures (C)"];
+  walk [label="ramstage walks\nthe device tree"];
+  subgraph cluster_ops {
+    label="chip/device operations (per node, in order)"; fontname="DejaVu Sans"; fontsize=10; color="#c9d4e6";
+    o1 [label="enable_dev"]; o2 [label="read_resources"];
+    o3 [label="allocate\n(generic)"]; o4 [label="set_resources"];
+    o5 [label="init"]; o6 [label="acpi_fill_ssdt"];
+  }
+  dt -> sc -> st -> walk;
+  walk -> o1 -> o2 -> o3 -> o4 -> o5 -> o6;
+}

@@ -1,0 +1,9 @@
+flowchart TD
+  kc["Kconfig (.config)<br/>board · stages · payload"] --> cc["Compile each stage<br/>(pinned cross-toolchain)"]
+  dt["devicetree.cb"] --> sc["sconfig"] --> cc
+  sub["3rdparty submodules<br/>FSP · AGESA · microcode · vboot"] --> cc
+  pl["payloads/external/*<br/>SeaBIOS / edk2 / ..."] --> asm
+  cc --> asm["cbfstool: assemble<br/>CBFS + FMAP"]
+  asm --> rom["build/coreboot.rom<br/>(flashable image)"]
+  classDef out fill:#eef7ef,stroke:#3f9d58;
+  class rom out;

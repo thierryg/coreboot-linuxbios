@@ -1,0 +1,11 @@
+flowchart TD
+  p0["Phase 0<br/>Identify silicon & feasibility<br/>(board vs SoC bring-up?)"] --> p1["Phase 1<br/>Scaffold board<br/>(copy template / autoport)"]
+  p1 --> p2["Phase 2<br/>Serial console<br/>(first light)"]
+  p2 --> p3["Phase 3<br/>GPIOs & early init"]
+  p3 --> p4["Phase 4<br/>DRAM init & training<br/>(the crux)"]
+  p4 --> p5["Phase 5<br/>Devices, ACPI, resources"]
+  p5 --> p6["Phase 6<br/>Graphics + payload -> boot OS"]
+  p6 --> p7["Phase 7<br/>Validate & upstream"]
+  p4 -. "stalls here most often" .-> p4
+  classDef crux fill:#fdecec,stroke:#cf3030;
+  class p4 crux;

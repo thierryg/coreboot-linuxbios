@@ -1,0 +1,12 @@
+sequenceDiagram
+    autonumber
+    participant C as CPU core
+    participant CA as Cache (used as RAM)
+    participant D as DRAM
+    C->>CA: Set MTRRs / no-evict — cache becomes scratch RAM
+    Note over C,CA: romstage now has a real C stack (in CAR)
+    C->>D: Run DRAM init & training (FSP-M / AGESA / native)
+    D-->>C: DRAM trained and mapped
+    C->>D: postcar — migrate stack & state into DRAM
+    C->>CA: Tear down CAR, restore normal caching
+    Note over C,D: ramstage runs entirely from DRAM

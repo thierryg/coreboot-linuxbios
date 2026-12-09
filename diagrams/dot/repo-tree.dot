@@ -1,0 +1,17 @@
+digraph repotree {
+  rankdir=LR; bgcolor="transparent";
+  node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=10,
+        color="#2f5ea8", fillcolor="#eef3fb"];
+  edge [color="#44586f", arrowsize=0.7];
+  root [label="coreboot/", fillcolor="#15263f", fontcolor="white", color="#15263f"];
+  src [label="src/", fillcolor="#fbeede", color="#d99a3a"];
+  util [label="util/\ncbfstool, ifdtool,\nsconfig, crossgcc"];
+  pay [label="payloads/"]; tp [label="3rdparty/\nblobs, fsp, vboot"];
+  doc [label="Documentation/"]; conf [label="configs/"]; tst [label="tests/"]; spd [label="spd/"];
+  root -> {src util pay tp doc conf tst spd};
+  a1 [label="arch/ (x86/arm/\narm64/riscv/ppc64)"]; a2 [label="soc/ (intel, amd,\nqualcomm, mediatek...)"];
+  a3 [label="mainboard/\n(66 vendors)"]; a4 [label="device/\n(PCI enum/alloc)"];
+  a5 [label="drivers/"]; a6 [label="security/\n(vboot, tpm, tcg)"]; a7 [label="lib/ (CBFS,\nstage load)"];
+  a8 [label="northbridge/\nsouthbridge/\nsuperio/ ec/"]; a9 [label="console/ acpi/\ncommonlib/"];
+  src -> {a1 a2 a3 a4 a5 a6 a7 a8 a9};
+}

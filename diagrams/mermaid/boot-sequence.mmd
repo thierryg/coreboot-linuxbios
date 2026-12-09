@@ -1,0 +1,20 @@
+sequenceDiagram
+    autonumber
+    participant HW as CPU / Reset vector
+    participant BB as Bootblock (ROM)
+    participant VS as Verstage (verified boot)
+    participant RS as Romstage (CAR)
+    participant PC as postcar
+    participant RM as Ramstage
+    participant PL as Payload
+    participant OS as Operating system
+    HW->>BB: Power-on, execute reset vector in SPI flash
+    BB->>BB: Minimal CPU/chipset init, set up console
+    BB->>VS: (optional) hand off for signature check
+    VS->>RS: Verify next stages, then jump
+    RS->>RS: Cache-as-RAM, early chipset, DRAM training
+    RS->>PC: DRAM ready — tear down CAR
+    PC->>RM: Running from real DRAM
+    RM->>RM: Enumerate devices, allocate resources, build ACPI/SMBIOS
+    RM->>PL: Load & run payload from CBFS
+    PL->>OS: Select boot device, hand off control

@@ -1,0 +1,18 @@
+digraph spiflash {
+  rankdir=TB; bgcolor="transparent";
+  node [shape=plaintext, fontname="DejaVu Sans"];
+  t [label=<
+    <table border="0" cellborder="1" cellspacing="0" cellpadding="6">
+      <tr><td bgcolor="#1b2f4e" colspan="2"><font color="white"><b>SPI NOR flash chip (Intel platform)</b></font></td></tr>
+      <tr><td bgcolor="#eef3fb"><b>Descriptor (IFD)</b></td><td align="left">region map + per-region read/write permissions (locked)</td></tr>
+      <tr><td bgcolor="#fdecec"><b>ME region</b></td><td align="left">Intel Management Engine firmware (not yours)</td></tr>
+      <tr><td bgcolor="#f3eefb"><b>GbE</b> (if present)</td><td align="left">integrated NIC config</td></tr>
+      <tr><td bgcolor="#fbeede"><b>BIOS region</b> (yours)</td><td align="left">
+        <table border="0" cellborder="1" cellspacing="0" cellpadding="3">
+          <tr><td bgcolor="#fdecec"><b>WP_RO</b></td><td align="left">FMAP · keys · CBFS(RO): bootblock + recovery</td></tr>
+          <tr><td bgcolor="#eef7ef"><b>RW_SECTION_A</b></td><td align="left">vblock · CBFS(RW-A)</td></tr>
+          <tr><td bgcolor="#eef7ef"><b>RW_SECTION_B</b></td><td align="left">vblock · CBFS(RW-B)</td></tr>
+          <tr><td bgcolor="#eef3fb"><b>RW_MRC_CACHE · SMMSTORE</b></td><td align="left">caches / stores</td></tr>
+        </table></td></tr>
+    </table>>];
+}

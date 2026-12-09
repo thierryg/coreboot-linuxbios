@@ -1,0 +1,25 @@
+digraph firmware_landscape {
+  rankdir=TB; bgcolor="transparent";
+  node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=11,
+        color="#2f5ea8", fillcolor="#eef3fb", penwidth=1.2];
+  edge [color="#44586f", fontname="DejaVu Sans", fontsize=9];
+
+  subgraph cluster_fw {
+    label="Firmware (platform init)"; labeljust="l"; fontname="DejaVu Sans";
+    color="#c9d4e6"; style="rounded"; fontsize=10;
+    legacy [label="Legacy BIOS\n(proprietary, 16-bit)"];
+    uefi   [label="UEFI / edk2\n(proprietary or Tianocore)"];
+    cb     [label="coreboot\n(open-source, minimal)", fillcolor="#fbeede", color="#d99a3a"];
+  }
+  subgraph cluster_pl {
+    label="Payload (boot logic)"; labeljust="l"; fontname="DejaVu Sans";
+    color="#c9d4e6"; style="rounded"; fontsize=10;
+    seabios [label="SeaBIOS"]; edk2pl [label="edk2 (UEFI)"];
+    grub [label="GRUB2"]; lb [label="LinuxBoot"]; depth [label="depthcharge"];
+  }
+  os [label="Operating system\n(Linux / Windows / BSD)", fillcolor="#eef7ef", color="#3f9d58"];
+
+  cb -> seabios; cb -> edk2pl; cb -> grub; cb -> lb; cb -> depth;
+  seabios -> os; edk2pl -> os; grub -> os; lb -> os; depth -> os;
+  legacy -> os [label="monolithic"]; uefi -> os [label="monolithic"];
+}

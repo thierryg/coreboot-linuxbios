@@ -1,0 +1,17 @@
+digraph memmap {
+  rankdir=TB; bgcolor="transparent";
+  node [shape=plaintext, fontname="DejaVu Sans"];
+  mm [label=<
+    <table border="0" cellborder="1" cellspacing="0" cellpadding="6">
+      <tr><td bgcolor="#1b2f4e"><font color="white"><b>Physical address (x86, after coreboot)</b></font></td>
+          <td bgcolor="#1b2f4e"><font color="white"><b>Region</b></font></td></tr>
+      <tr><td>top of installed DRAM</td><td bgcolor="#eef7ef">Usable DRAM remapped above 4&#160;GiB (memory reclaim)</td></tr>
+      <tr><td>~4&#160;GiB</td><td bgcolor="#fdecec">Memory-mapped SPI flash / FSP / APIC / reserved</td></tr>
+      <tr><td>&#160;</td><td bgcolor="#fdecec">PCIe config space (ECAM / MCFG), I/O-APIC, MMIO devices</td></tr>
+      <tr><td>&#160;(sub-4&#160;GiB MMIO hole)</td><td bgcolor="#fdecec">Local APIC, HPET, chipset registers</td></tr>
+      <tr><td>top of low usable RAM</td><td bgcolor="#fbeede">CBMEM (console, timestamps, coreboot tables, ACPI)</td></tr>
+      <tr><td>&#160;</td><td bgcolor="#fbeede">SMRAM / TSEG (locked SMM) · framebuffer · reserved</td></tr>
+      <tr><td>1&#160;MiB &#8211; low RAM</td><td bgcolor="#eef7ef">Usable DRAM for the operating system</td></tr>
+      <tr><td>0 &#8211; 1&#160;MiB</td><td bgcolor="#eef3fb">Legacy region (real-mode IVT, BDA, legacy VGA, option-ROM shadow)</td></tr>
+    </table>>];
+}

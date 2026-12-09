@@ -1,0 +1,15 @@
+sequenceDiagram
+    autonumber
+    participant Dev as Developer
+    participant G as Gerrit (review.coreboot.org)
+    participant CI as CI (build/verify)
+    participant M as Maintainer
+    Dev->>Dev: commit -s (Change-Id added by hook)
+    Dev->>G: git push HEAD:refs/for/main
+    G->>CI: trigger build across boards
+    CI-->>G: Verified +1 / -1
+    M->>G: Code-Review (-2..+2), comments
+    Dev->>Dev: amend commit (address feedback)
+    Dev->>G: push new patchset (same Change-Id)
+    Note over G,M: iterate until approved + verified
+    M->>G: Submit -> merged to main

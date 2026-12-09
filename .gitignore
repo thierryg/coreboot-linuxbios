@@ -1,0 +1,16 @@
+# Build intermediates (HTML, assembled markdown, staged figures)
+build/
+
+# Node / mermaid tooling, if installed inside the repo
+node_modules/
+package-lock.json
+puppeteer.json
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+*~
+
+# Keep: diagrams/rendered/*.svg (so the PDF builds without mmdc/dot)
+# Keep: output/*.pdf (the built deliverable)

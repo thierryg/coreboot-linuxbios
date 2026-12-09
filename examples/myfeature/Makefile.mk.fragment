@@ -1,0 +1,2 @@
+# Compile myfeature.c into ramstage only when the option is enabled.
+ramstage-$(CONFIG_MYFEATURE_HELLO) += myfeature.c

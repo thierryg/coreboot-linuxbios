@@ -1,0 +1,12 @@
+sequenceDiagram
+    autonumber
+    participant S as Boot stage
+    participant H as Hash (measure)
+    participant T as TPM PCRs
+    participant V as Verifier (OS / remote)
+    loop For each component, before running it
+        S->>H: Hash the component's bytes
+        H->>T: PCR_extend(PCR_n, hash)
+    end
+    T-->>V: Signed quote / secret sealed to PCRs
+    V->>V: Compare to expected -> attest or unseal

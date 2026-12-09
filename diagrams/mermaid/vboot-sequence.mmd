@@ -1,0 +1,19 @@
+sequenceDiagram
+    autonumber
+    participant RO as RO firmware (write-protected)
+    participant A as RW slot A
+    participant B as RW slot B
+    participant REC as Recovery (RO)
+    RO->>RO: Load root/public keys from RO region
+    RO->>A: Verify signature of selected RW slot
+    alt Slot A valid
+        A-->>RO: signature OK
+        RO->>A: Jump into RW-A
+    else Slot A invalid
+        RO->>B: Verify slot B
+        alt Slot B valid
+            RO->>B: Jump into RW-B
+        else Both invalid
+            RO->>REC: Enter recovery from RO
+        end
+    end

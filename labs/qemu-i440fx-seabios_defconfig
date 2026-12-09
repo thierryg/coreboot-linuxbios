@@ -1,0 +1,10 @@
+# Minimal coreboot defconfig: QEMU i440fx + SeaBIOS payload.
+# Usage (inside a coreboot checkout):
+#   cp this_file coreboot/.config.defaults
+#   make defconfig KBUILD_DEFCONFIG=path/to/qemu-i440fx-seabios_defconfig
+#   make olddefconfig && make -j"$(nproc)"
+CONFIG_VENDOR_EMULATION=y
+CONFIG_BOARD_EMULATION_QEMU_X86_I440FX=y
+CONFIG_PAYLOAD_SEABIOS=y
+CONFIG_CONSOLE_SERIAL=y
+CONFIG_CONSOLE_CBMEM=y

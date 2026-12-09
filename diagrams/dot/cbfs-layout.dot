@@ -1,0 +1,20 @@
+digraph cbfs {
+  rankdir=TB; bgcolor="transparent";
+  node [shape=plaintext, fontname="DejaVu Sans"];
+  img [label=<
+    <table border="0" cellborder="1" cellspacing="0" cellpadding="6">
+      <tr><td bgcolor="#1b2f4e" colspan="2"><font color="white"><b>SPI flash image — FMAP regions</b></font></td></tr>
+      <tr><td bgcolor="#fdecec"><b>WP_RO</b><br/>(hardware write-protected)</td>
+          <td align="left">FMAP · GBB/root keys · <b>CBFS (RO)</b>:<br/>bootblock · recovery romstage/ramstage · recovery payload</td></tr>
+      <tr><td bgcolor="#eef7ef"><b>RW_SECTION_A</b></td>
+          <td align="left"><b>CBFS (RW-A)</b>: vblock (signature) · romstage · ramstage · payload</td></tr>
+      <tr><td bgcolor="#eef7ef"><b>RW_SECTION_B</b></td>
+          <td align="left"><b>CBFS (RW-B)</b>: vblock (signature) · romstage · ramstage · payload</td></tr>
+      <tr><td bgcolor="#fbeede"><b>RW_MRC_CACHE</b></td><td align="left">Cached trained-memory parameters (fast boot)</td></tr>
+      <tr><td bgcolor="#eef3fb"><b>SMMSTORE / RW_NVRAM</b></td><td align="left">Variable / option storage</td></tr>
+    </table>>];
+  note [shape=note, fillcolor="#f6f8fb", style=filled, color="#cfd8e6",
+        fontname="DejaVu Sans", fontsize=9,
+        label="Each CBFS file carries: name, type\n(stage/payload/raw/microcode/fsp),\nlength, compression (none/LZMA/LZ4).\nEarly stages look up the next by name."];
+  img -> note [style=invis];
+}

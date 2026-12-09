@@ -1,0 +1,12 @@
+flowchart TD
+  s["Flash failed /<br/>board misbehaves"] --> q{"Serial output<br/>reaches a stage?"}
+  q -- "Yes" --> dbg["Not a brick -<br/>debug (Ch.34)"]
+  q -- "No" --> prog["Attach external programmer<br/>+ SOIC clip, verify 3.3V"]
+  prog --> det{"flashrom sees<br/>the chip?"}
+  det -- "No" --> fix["Fix clip / power /<br/>voltage / orientation"]
+  fix --> det
+  det -- "Yes" --> wr["flashrom -w known-good backup"]
+  wr --> vf["flashrom -v (verify)"]
+  vf --> boot["Re-test boot"]
+  classDef ok fill:#eef7ef,stroke:#3f9d58;
+  class boot,dbg ok;
